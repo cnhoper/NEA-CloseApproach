@@ -1,0 +1,73 @@
+# =========================================================
+# configuration file
+# =========================================================
+Preprocessing:
+  Path: F:\Y\1m镜观测小行星原始资料\neo\平场矫正后\3.5neo2017vr12\C4\C4-10
+  Target: 2017VR12
+  reference_star: 1466437457038126976
+CatalogDownload:
+  ra: 196.182
+  dec: 32.386
+  radius_deg: 1
+  mag_limit: 16
+
+ephemeris:
+  imcce: F:\Y\1m镜观测小行星原始资料\近似掩食\平场矫正后\PHA3.4_2017VR12\c8-6\imcce.csv
+  JPLair: F:\Y\1m镜观测小行星原始资料\近似掩食\平场矫正后\PHA3.4_2017VR12\c8-6\horizons_results.txt
+  JPLairless: F:\Y\1m镜观测小行星原始资料\近似掩食\平场矫正后\PHA3.4_2017VR12\c8-6\horizons_resultsAirless.txt
+
+astrometry:
+  use_api: true
+  scale:
+    unit: "arcsec_per_pix"
+    lower: 0.35
+    upper: 0.50
+  hint:
+    ra_deg: 210.345
+    dec_deg: -1.234
+    radius_deg: 2.0
+  downsample: 2
+
+
+
+# ---------------------------------------------------------
+# Target object (e.g. asteroid or occulting body)
+# ---------------------------------------------------------
+target:
+  name: "2020 AB"
+  type: "asteroid"
+  gaia_id: null
+  initial_position:
+    ra_deg: 210.346123
+    dec_deg: -1.235678
+  magnitude:
+    band: "G"
+    value: 17.8
+
+# ---------------------------------------------------------
+# Reference star (main comparison star)
+# ---------------------------------------------------------
+reference_star:
+  name: "Gaia DR3 3404186547622601728"
+  gaia_id: 3404186547622601728
+  magnitude:
+    band: "G"
+    value: 13.21
+  catalog_position:
+    ra_deg: 210.350987
+    dec_deg: -1.232456
+
+
+
+
+# ---------------------------------------------------------
+# Polynomial fitting 
+# ---------------------------------------------------------
+fitting:
+  orders: [4, 6]
+  fit_quantity: "angular_distance"
+  zero_time_reference: "min_distance"   # NOT first image
+  output_units:
+    time: "day"
+    distance: "arcsec"
+
